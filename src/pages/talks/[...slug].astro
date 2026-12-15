@@ -1,0 +1,26 @@
+---
+import { render } from 'astro:content';
+import { academicComponents } from '../../components/academic';
+import Sidenote from '../../components/mdx/Sidenote.astro';
+import TalkLayout from '../../layouts/TalkLayout.astro';
+import { getPublishedTalks, type PublishedTalk } from '../../lib/collections';
+
+export async function getStaticPaths() {
+  const talks = await getPublishedTalks();
+  return talks.map((talk) => ({
+    params: { slug: talk.slug },
+    props: { talk },
+  }));
+}
+
+interface Props {
+  talk: PublishedTalk;
+}
+
+const { talk } = Astro.props;
+const { Content } = await render(talk);
+---
+
+<TalkLayout talk={talk}>
+  <Content components={{ ...academicComponents, Sidenote }} />
+</TalkLayout>

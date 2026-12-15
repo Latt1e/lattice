@@ -120,6 +120,7 @@ export const SITE_CONFIG: SiteConfig = {
     { label: 'Home', href: '/' },
     { label: 'Essays', href: '/essays/' },
     { label: 'Notes', href: '/notes/' },
+    { label: 'Talks', href: '/talks/' },
     { label: 'About', href: '/about/' },
   ],
   social: {

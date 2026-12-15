@@ -10,11 +10,19 @@ import { remarkCallouts } from './src/lib/markdown/remark-callouts';
 import { remarkMermaid } from './src/lib/markdown/remark-mermaid';
 import { codeBlockTransformer } from './src/lib/markdown/shiki-code-block';
 
+const base = process.env.SITE_BASE || '/';
+/** Redirect targets are emitted verbatim, so they need the deployment base prefixed. */
+const withDeployBase = (path: string) => `${base.replace(/\/+$/, '')}${path}`;
+
 export default defineConfig({
   site: SITE_CONFIG.url,
   // GitHub Pages project sites deploy under a subpath, e.g. SITE_BASE=/lattieblog/.
-  base: process.env.SITE_BASE || '/',
+  base,
   output: 'static',
+  redirects: {
+    // SVM talk moved from Notes to the Talks track.
+    '/notes/svm-proseminar-talk': withDeployBase('/talks/svm-proseminar/'),
+  },
   integrations: [mdx(), react()],
   markdown: {
     // Academic pipeline: build-time KaTeX, Obsidian callouts, Mermaid figures (rendered client-side).

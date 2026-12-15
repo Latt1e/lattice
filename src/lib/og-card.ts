@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { Resvg } from '@resvg/resvg-js';
 import satori, { type Font } from 'satori';
-import type { FeedTrack } from './feeds';
+import { TRACK_SECTIONS, type FeedTrack } from './feeds';
 import { SITE_CONFIG } from '../site.config';
 
 export const OG_WIDTH = 1200;
@@ -43,7 +43,7 @@ export function getOgBranding(siteTitle: string = SITE_CONFIG.title): { masthead
  */
 export function getOgImagePath(track?: FeedTrack, slug?: string): string {
   if (!track || !slug) return '/og/default.png';
-  return `/og/${track === 'essay' ? 'essays' : 'notes'}/${slug}.png`;
+  return `/og/${TRACK_SECTIONS[track]}/${slug}.png`;
 }
 
 const FONT_FILES: Array<{ name: string; file: string; weight: Font['weight']; style: Font['style'] }> = [

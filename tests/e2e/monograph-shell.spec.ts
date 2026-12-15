@@ -38,11 +38,12 @@ test.describe('Monograph Folio shell, epigraph indent, and clean About profile',
     expect(mastheadStyles.borderBottomWidth).toBeGreaterThanOrEqual(2);
 
     const navLinks = header.locator('nav a');
-    await expect(navLinks).toHaveCount(4);
+    await expect(navLinks).toHaveCount(5);
     await expect(navLinks.nth(0)).toHaveText('Home');
     await expect(navLinks.nth(1)).toHaveText('Essays');
     await expect(navLinks.nth(2)).toHaveText('Notes');
-    await expect(navLinks.nth(3)).toHaveText('About');
+    await expect(navLinks.nth(3)).toHaveText('Talks');
+    await expect(navLinks.nth(4)).toHaveText('About');
     await expect(navLinks.nth(0)).toHaveAttribute('aria-current', 'page');
 
     const epigraph = page.locator('.folio-epigraph');

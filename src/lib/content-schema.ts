@@ -115,5 +115,25 @@ export const noteFrontmatterSchema = z
   })
   .refine(hasChronologicalDates, UPDATED_AT_ORDER_ERROR);
 
+export const talkFrontmatterSchema = z
+  .object({
+    title: z.string().trim().min(1, 'Talk title cannot be blank.'),
+    abstract: z.string().trim().min(1, 'Talk abstract cannot be blank.'),
+    publishedAt: strictDateSchema,
+    updatedAt: strictDateSchema.optional(),
+    venue: z.string().trim().min(1, 'Talk venue cannot be blank.').optional(),
+    slides: z
+      .string()
+      .trim()
+      .regex(/^\/[^/]/, 'Talk slides must be a site-root-relative path such as "/talks/deck.html".'),
+    duration: z.number().int().positive().optional(),
+    topics: topicsSchema,
+    tags: tagsSchema,
+    comments: z.boolean().default(true),
+    draft: z.boolean().default(false),
+  })
+  .refine(hasChronologicalDates, UPDATED_AT_ORDER_ERROR);
+
 export type EssayFrontmatter = z.infer<typeof essayFrontmatterSchema>;
 export type NoteFrontmatter = z.infer<typeof noteFrontmatterSchema>;
+export type TalkFrontmatter = z.infer<typeof talkFrontmatterSchema>;

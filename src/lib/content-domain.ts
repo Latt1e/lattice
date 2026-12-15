@@ -2,6 +2,7 @@ import type {
   EssayFrontmatter,
   NoteFrontmatter,
   NoteMaturity,
+  TalkFrontmatter,
   Topic,
 } from './content-schema';
 
@@ -13,6 +14,7 @@ export interface ContentEntry<T> {
 
 export type EssayEntry = ContentEntry<EssayFrontmatter>;
 export type NoteEntry = ContentEntry<NoteFrontmatter>;
+export type TalkEntry = ContentEntry<TalkFrontmatter>;
 
 export interface ReadingTimeResult {
   minutes: number;
@@ -40,11 +42,13 @@ export interface SeriesNavigation<T extends EssayEntry = EssayEntry> {
 export interface TagSummary<
   E extends EssayEntry = EssayEntry,
   N extends NoteEntry = NoteEntry,
+  K extends TalkEntry = TalkEntry,
 > {
   slug: string;
   label: string;
   essays: E[];
   notes: N[];
+  talks: K[];
   totalCount: number;
 }
 
@@ -165,18 +169,19 @@ export function filterNotes<T extends NoteEntry>(
 }
 
 /**
- * Aggregates all tags across published Essays and Notes, excluding drafts.
+ * Aggregates all tags across published Essays, Notes, and Talks, excluding drafts.
  */
-export function aggregateTags<E extends EssayEntry, N extends NoteEntry>(
+export function aggregateTags<E extends EssayEntry, N extends NoteEntry, K extends TalkEntry = TalkEntry>(
   essays: readonly E[],
   notes: readonly N[],
-): TagSummary<E, N>[] {
-  const map = new Map<string, { label: string; essays: E[]; notes: N[] }>();
+  talks: readonly K[] = [],
+): TagSummary<E, N, K>[] {
+  const map = new Map<string, { label: string; essays: E[]; notes: N[]; talks: K[] }>();
 
-  const register = (
+  const register = <T extends 'essays' | 'notes' | 'talks'>(
     rawTags: readonly string[],
-    target: 'essays' | 'notes',
-    entry: E | N,
+    target: T,
+    entry: { essays: E; notes: N; talks: K }[T],
   ): void => {
     const seenInEntry = new Set<string>();
     for (const rawTag of rawTags) {
@@ -186,14 +191,10 @@ export function aggregateTags<E extends EssayEntry, N extends NoteEntry>(
 
       let bucket = map.get(slug);
       if (!bucket) {
-        bucket = { label: rawTag.trim(), essays: [], notes: [] };
+        bucket = { label: rawTag.trim(), essays: [], notes: [], talks: [] };
         map.set(slug, bucket);
       }
-      if (target === 'essays') {
-        bucket.essays.push(entry as E);
-      } else {
-        bucket.notes.push(entry as N);
-      }
+      (bucket[target] as unknown[]).push(entry);
     }
   };
 
@@ -203,6 +204,9 @@ export function aggregateTags<E extends EssayEntry, N extends NoteEntry>(
   for (const note of sortByPublishedDesc(filterPublished(notes))) {
     register(note.data.tags, 'notes', note);
   }
+  for (const talk of sortByPublishedDesc(filterPublished(talks))) {
+    register(talk.data.tags, 'talks', talk);
+  }
 
   return Array.from(map.entries())
     .map(([slug, bucket]) => ({
@@ -210,7 +214,8 @@ export function aggregateTags<E extends EssayEntry, N extends NoteEntry>(
       label: bucket.label,
       essays: bucket.essays,
       notes: bucket.notes,
-      totalCount: bucket.essays.length + bucket.notes.length,
+      talks: bucket.talks,
+      totalCount: bucket.essays.length + bucket.notes.length + bucket.talks.length,
     }))
     .sort((a, b) => {
       if (b.totalCount !== a.totalCount) return b.totalCount - a.totalCount;
@@ -219,16 +224,17 @@ export function aggregateTags<E extends EssayEntry, N extends NoteEntry>(
 }
 
 /**
- * Looks up published Essays and Notes sharing a tag (accepts raw label or slug).
+ * Looks up published Essays, Notes, and Talks sharing a tag (accepts raw label or slug).
  */
-export function getEntriesByTag<E extends EssayEntry, N extends NoteEntry>(
+export function getEntriesByTag<E extends EssayEntry, N extends NoteEntry, K extends TalkEntry = TalkEntry>(
   tagOrSlug: string,
   essays: readonly E[],
   notes: readonly N[],
-): TagSummary<E, N> | null {
+  talks: readonly K[] = [],
+): TagSummary<E, N, K> | null {
   const targetSlug = normalizeTagSlug(tagOrSlug);
   if (!targetSlug) return null;
-  const all = aggregateTags(essays, notes);
+  const all = aggregateTags(essays, notes, talks);
   return all.find((item) => item.slug === targetSlug) ?? null;
 }
 

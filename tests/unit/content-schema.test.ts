@@ -4,6 +4,7 @@ import {
   TOPICS,
   essayFrontmatterSchema,
   noteFrontmatterSchema,
+  talkFrontmatterSchema,
 } from '../../src/lib/content-schema';
 
 describe('content frontmatter schemas', () => {
@@ -221,6 +222,57 @@ describe('content frontmatter schemas', () => {
           publishedAt: '2026-12-06',
           updatedAt: '2026-12-01',
         }).success,
+      ).toBe(false);
+    });
+  });
+
+  describe('talkFrontmatterSchema', () => {
+    const baseTalk = {
+      title: 'Two-Class SVM',
+      abstract: 'From linear separability to the dual problem.',
+      publishedAt: '2026-12-10',
+      slides: '/talks/svm.html',
+      topics: ['Math', 'AI'],
+    };
+
+    it('accepts a minimal talk with defaults and no maturity status', () => {
+      const parsed = talkFrontmatterSchema.parse(baseTalk);
+      expect(parsed.slides).toBe('/talks/svm.html');
+      expect(parsed.tags).toEqual([]);
+      expect(parsed.comments).toBe(true);
+      expect(parsed.draft).toBe(false);
+      expect(parsed.venue).toBeUndefined();
+      expect(parsed.duration).toBeUndefined();
+      expect('status' in parsed).toBe(false);
+    });
+
+    it('accepts venue, duration, and updatedAt', () => {
+      const parsed = talkFrontmatterSchema.parse({
+        ...baseTalk,
+        venue: '  Proseminar  ',
+        duration: 80,
+        updatedAt: '2026-12-12',
+      });
+      expect(parsed.venue).toBe('Proseminar');
+      expect(parsed.duration).toBe(80);
+      expect(parsed.updatedAt?.toISOString()).toBe('2026-12-12T00:00:00.000Z');
+    });
+
+    it('rejects blank title/abstract, missing or relative slides, bad duration, bad topics, and reversed dates', () => {
+      expect(talkFrontmatterSchema.safeParse({ ...baseTalk, title: ' ' }).success).toBe(false);
+      expect(talkFrontmatterSchema.safeParse({ ...baseTalk, abstract: '' }).success).toBe(false);
+      const { slides: _omitted, ...withoutSlides } = baseTalk;
+      expect(talkFrontmatterSchema.safeParse(withoutSlides).success).toBe(false);
+      for (const slides of ['talks/svm.html', '//evil.example/x.html', '']) {
+        expect(talkFrontmatterSchema.safeParse({ ...baseTalk, slides }).success).toBe(false);
+      }
+      for (const duration of [0, -5, 1.5]) {
+        expect(talkFrontmatterSchema.safeParse({ ...baseTalk, duration }).success).toBe(false);
+      }
+      expect(talkFrontmatterSchema.safeParse({ ...baseTalk, venue: '  ' }).success).toBe(false);
+      expect(talkFrontmatterSchema.safeParse({ ...baseTalk, topics: ['Systems'] }).success).toBe(false);
+      expect(
+        talkFrontmatterSchema.safeParse({ ...baseTalk, updatedAt: '2026-12-01' }).success,
       ).toBe(false);
     });
   });

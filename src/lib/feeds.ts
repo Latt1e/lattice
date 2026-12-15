@@ -4,9 +4,19 @@ import {
   normalizeEntrySlug,
   type EssayEntry,
   type NoteEntry,
+  type TalkEntry,
 } from './content-domain';
 
-export type FeedTrack = 'essay' | 'note';
+export type FeedTrack = 'essay' | 'note' | 'talk';
+
+/** URL section for each track. */
+export const TRACK_SECTIONS: Record<FeedTrack, 'essays' | 'notes' | 'talks'> = {
+  essay: 'essays',
+  note: 'notes',
+  talk: 'talks',
+};
+
+const TRACK_LABELS: Record<FeedTrack, string> = { essay: 'Essay', note: 'Note', talk: 'Talk' };
 
 export interface FeedItem {
   title: string;
@@ -29,17 +39,18 @@ function trimBase(url: string): string {
   return url.replace(/\/+$/, '');
 }
 
-function entryLink(siteUrl: string, section: 'essays' | 'notes', id: string): string {
+function entryLink(siteUrl: string, section: 'essays' | 'notes' | 'talks', id: string): string {
   return `${trimBase(siteUrl)}/${section}/${normalizeEntrySlug(id)}/`;
 }
 
 /**
- * Merges published Essays and Notes into one newest-first syndication list, excluding drafts.
+ * Merges published Essays, Notes, and Talks into one newest-first syndication list, excluding drafts.
  */
 export function buildFeedItems(
   essays: readonly EssayEntry[],
   notes: readonly NoteEntry[],
   siteUrl: string,
+  talks: readonly TalkEntry[] = [],
 ): FeedItem[] {
   const essayItems = filterPublished(essays).map(
     (entry): FeedItem => ({
@@ -63,7 +74,18 @@ export function buildFeedItems(
       updatedAt: entry.data.updatedAt ?? entry.data.publishedAt,
     }),
   );
-  return [...essayItems, ...noteItems].sort((a, b) => {
+  const talkItems = filterPublished(talks).map(
+    (entry): FeedItem => ({
+      title: entry.data.title,
+      summary: entry.data.abstract,
+      link: entryLink(siteUrl, 'talks', entry.id),
+      track: 'talk',
+      topics: entry.data.topics,
+      publishedAt: entry.data.publishedAt,
+      updatedAt: entry.data.updatedAt ?? entry.data.publishedAt,
+    }),
+  );
+  return [...essayItems, ...noteItems, ...talkItems].sort((a, b) => {
     const diff = b.publishedAt.getTime() - a.publishedAt.getTime();
     return diff !== 0 ? diff : a.link.localeCompare(b.link);
   });
@@ -95,7 +117,7 @@ export function buildRssFeed(items: readonly FeedItem[], site: FeedSite): string
         `      <guid isPermaLink="true">${escapeXml(item.link)}</guid>`,
         `      <description>${escapeXml(item.summary)}</description>`,
         `      <pubDate>${item.publishedAt.toUTCString()}</pubDate>`,
-        `      <category>${item.track === 'essay' ? 'Essay' : 'Note'}</category>`,
+        `      <category>${TRACK_LABELS[item.track]}</category>`,
         ...item.topics.map((topic) => `      <category>${escapeXml(topic)}</category>`),
         '    </item>',
       ].join('\n'),

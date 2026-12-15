@@ -2,9 +2,10 @@
 import ArchiveFilterScript from '../components/ArchiveFilterScript.astro';
 import ExLibris from '../components/ExLibris.astro';
 import MaturityBadge from '../components/MaturityBadge.astro';
+import TalkSummary from '../components/TalkSummary.astro';
 import TopicFilterBar from '../components/TopicFilterBar.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPublishedEssays, getPublishedNotes } from '../lib/collections';
+import { getPublishedEssays, getPublishedNotes, getPublishedTalks } from '../lib/collections';
 import {
   formatIsoDate,
   selectSelectedEssays,
@@ -12,7 +13,12 @@ import {
 } from '../lib/content-domain';
 import { SITE_CONFIG, withBase } from '../site.config';
 
-const [essays, notes] = await Promise.all([getPublishedEssays(), getPublishedNotes()]);
+const [essays, notes, talks] = await Promise.all([
+  getPublishedEssays(),
+  getPublishedNotes(),
+  getPublishedTalks(),
+]);
+const recentTalks = talks.slice(0, 3);
 const selectedEssays = selectSelectedEssays(essays);
 const recentNotes = notes.slice(0, 4);
 ---
@@ -25,7 +31,7 @@ const recentNotes = notes.slice(0, 4);
         <em>{SITE_CONFIG.author.epigraph.highlight}</em>
         {SITE_CONFIG.author.epigraph.suffix}
       </p>
-      {(essays.length > 0 || notes.length > 0) && <TopicFilterBar showLabel={false} />}
+      {(essays.length > 0 || notes.length > 0 || talks.length > 0) && <TopicFilterBar showLabel={false} />}
     </div>
     <ExLibris size={102} />
   </section>
@@ -117,6 +123,25 @@ const recentNotes = notes.slice(0, 4);
       )
     }
   </section>
+
+  {
+    recentTalks.length > 0 && (
+      <section class="folio-section" aria-labelledby="recent-talks-heading">
+        <div class="folio-section-head">
+          <h2 id="recent-talks-heading" class="folio-section-label">Talks</h2>
+          <a href={withBase('/talks/')} class="folio-section-link">All Talks →</a>
+        </div>
+        <ul class="folio-archive-list">
+          {recentTalks.map((talk) => (
+            <TalkSummary talk={talk} headingLevel={3} filterBucket="talks" showTags={false} />
+          ))}
+        </ul>
+        <div class="folio-empty-card" data-filter-empty="talks" hidden>
+          No talks match this topic. <a href={withBase('/talks/')}>Browse all talks</a>.
+        </div>
+      </section>
+    )
+  }
 
   <ArchiveFilterScript />
 </BaseLayout>

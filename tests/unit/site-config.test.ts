@@ -34,11 +34,12 @@ describe('centralized site configuration', () => {
     });
   });
 
-  it('defines the four core Monograph Folio navigation routes in exact order', () => {
+  it('defines the core Monograph Folio navigation routes in exact order', () => {
     expect(SITE_CONFIG.nav).toEqual([
       { label: 'Home', href: '/' },
       { label: 'Essays', href: '/essays/' },
       { label: 'Notes', href: '/notes/' },
+      { label: 'Talks', href: '/talks/' },
       { label: 'About', href: '/about/' },
     ]);
   });

@@ -1,0 +1,75 @@
+---
+import GiscusComments from '../components/GiscusComments.astro';
+import TagList from '../components/TagList.astro';
+import AcademicEnhancements from '../components/AcademicEnhancements.astro';
+import Lightbox from '../components/Lightbox.astro';
+import BaseLayout from './BaseLayout.astro';
+import type { PublishedTalk } from '../lib/collections';
+import { formatIsoDate } from '../lib/content-domain';
+import { getOgImagePath } from '../lib/og-card';
+import { withBase } from '../site.config';
+
+interface Props {
+  talk: PublishedTalk;
+}
+
+const { talk } = Astro.props;
+const publishedIso = formatIsoDate(talk.data.publishedAt);
+const updatedIso = talk.data.updatedAt ? formatIsoDate(talk.data.updatedAt) : null;
+const slidesHref = withBase(talk.data.slides);
+---
+
+<BaseLayout
+  title={talk.data.title}
+  description={talk.data.abstract}
+  ogImage={getOgImagePath('talk', talk.slug)}
+  ogType="article"
+>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={talk.data.publishedAt.toISOString()} />
+    {talk.data.updatedAt && <meta property="article:modified_time" content={talk.data.updatedAt.toISOString()} />}
+    {talk.data.topics.map((topic) => <meta property="article:section" content={topic} />)}
+  </Fragment>
+  <article class="folio-article" data-track="talk" data-pagefind-body>
+    <header class="folio-article-header">
+      <div class="folio-article-eyebrow">
+        <span>Talk</span>
+      </div>
+      <h1 class="folio-article-title">{talk.data.title}</h1>
+      <div class="folio-article-meta">
+        <span>Given {publishedIso}</span>
+        {talk.data.venue && <span>· {talk.data.venue}</span>}
+        {updatedIso && <span>· Updated {updatedIso}</span>}
+        {talk.data.duration && <span>· {talk.data.duration} min talk</span>}
+        <span>· {talk.data.topics.join(' / ')}</span>
+      </div>
+      <p class="folio-article-abstract">{talk.data.abstract}</p>
+      <TagList tags={talk.data.tags} />
+    </header>
+
+    <div class="folio-article-prose">
+      <slot />
+
+      <p data-talk-slides-link>
+        <a href={slidesHref} target="_blank" rel="noopener">Open the slides full screen →</a>
+      </p>
+      <iframe
+        src={slidesHref}
+        title={`${talk.data.title} — slides`}
+        loading="lazy"
+        data-talk-slides
+        style="width:100%;aspect-ratio:16/9;border:1px solid currentColor;border-radius:6px"
+      ></iframe>
+    </div>
+    <AcademicEnhancements />
+
+    <footer class="folio-article-footer" data-pagefind-ignore>
+      <p class="folio-back-link">
+        <a href={withBase('/talks/')}>← All Talks</a>
+      </p>
+    </footer>
+
+    <GiscusComments enabled={talk.data.comments} />
+  </article>
+  <Lightbox />
+</BaseLayout>

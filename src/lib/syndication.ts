@@ -1,4 +1,4 @@
-import { getPublishedEssays, getPublishedNotes } from './collections';
+import { getPublishedEssays, getPublishedNotes, getPublishedTalks } from './collections';
 import { buildFeedItems, type FeedItem, type FeedSite } from './feeds';
 import { SITE_CONFIG, buildCanonicalUrl } from '../site.config';
 
@@ -12,10 +12,14 @@ export const FEED_SITE: FeedSite = {
   authorName: SITE_CONFIG.author.name,
 };
 
-/** Loads all published Essays and Notes as newest-first syndication items. */
+/** Loads all published Essays, Notes, and Talks as newest-first syndication items. */
 export async function getSyndicatedItems(): Promise<FeedItem[]> {
-  const [essays, notes] = await Promise.all([getPublishedEssays(), getPublishedNotes()]);
-  return buildFeedItems(essays, notes, SITE_ROOT);
+  const [essays, notes, talks] = await Promise.all([
+    getPublishedEssays(),
+    getPublishedNotes(),
+    getPublishedTalks(),
+  ]);
+  return buildFeedItems(essays, notes, SITE_ROOT, talks);
 }
 
 /** Host label printed in OpenGraph card footers. */

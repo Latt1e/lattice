@@ -4,7 +4,7 @@ import {
   buildFeedItems,
   buildRssFeed,
 } from '../../src/lib/feeds';
-import type { EssayEntry, NoteEntry } from '../../src/lib/content-domain';
+import type { EssayEntry, NoteEntry, TalkEntry } from '../../src/lib/content-domain';
 
 const SITE = {
   title: 'Lattie',
@@ -73,6 +73,35 @@ describe('buildFeedItems', () => {
   });
 });
 
+describe('buildFeedItems with talks', () => {
+  const talk: TalkEntry = {
+    id: 'svm-proseminar',
+    data: {
+      title: 'Two-Class SVM',
+      abstract: 'Slides on SVM duality.',
+      publishedAt: new Date('2026-12-10T00:00:00Z'),
+      slides: '/talks/svm.html',
+      topics: ['Math'],
+      tags: [],
+      comments: true,
+      draft: false,
+    },
+  };
+  const draftTalk: TalkEntry = { ...talk, id: 'hidden-talk', data: { ...talk.data, draft: true } };
+
+  it('includes published talks with /talks/ links and a Talk category', () => {
+    const items = buildFeedItems([], [], SITE.url, [talk, draftTalk]);
+    expect(items).toHaveLength(1);
+    expect(items[0]).toMatchObject({
+      link: 'https://lattie.example.com/talks/svm-proseminar/',
+      summary: 'Slides on SVM duality.',
+      track: 'talk',
+    });
+    expect(buildRssFeed(items, SITE)).toContain('<category>Talk</category>');
+    expect(buildAtomFeed(items, SITE)).toContain('<category term="talk"/>');
+  });
+});
+
 describe('buildRssFeed', () => {
   it('produces RSS 2.0 XML with escaped text and RFC-822 dates', () => {
     const xml = buildRssFeed(buildFeedItems(essays, notes, SITE.url), SITE);
@@ -113,6 +142,7 @@ describe('getOgImagePath', () => {
     expect(getOgImagePath()).toBe('/og/default.png');
     expect(getOgImagePath('essay', 'geometry-of-attention')).toBe('/og/essays/geometry-of-attention.png');
     expect(getOgImagePath('note', 'jensen-gap-kl')).toBe('/og/notes/jensen-gap-kl.png');
+    expect(getOgImagePath('talk', 'svm-proseminar')).toBe('/og/talks/svm-proseminar.png');
   });
 });
 

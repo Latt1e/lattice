@@ -15,9 +15,10 @@ Consult `docs/WRITING_GUIDE.md` for frontmatter templates and available MDX comp
 - Choose the track:
   - `src/content/essays/<slug>.mdx` for long-form analyses.
   - `src/content/notes/<slug>.mdx` for shorter standalone notes (assign `status`: `seed`, `budding`, or `evergreen`).
+  - `src/content/talks/<slug>.mdx` for talks and slide decks. The deck lives in `public/talks/<deck>.html` and is referenced by `slides: "/talks/<deck>.html"`; the layout embeds it, so the body holds only the outline. Optional `venue` and `duration` (minutes).
 - Use a concise lowercase ASCII kebab-case `<slug>` (even for Chinese titles).
-- Fill required frontmatter: `title`, `abstract` (essay) or `excerpt` (note), `publishedAt` (today's `YYYY-MM-DD` unless specified), `topics` (one or more of `CS`, `AI`, `Math`), and freeform `tags`. Set `draft: false` unless the user asks for a draft.
-- Save any images provided by the user into a co-located directory (`src/content/<essays|notes>/<slug>/`) and reference them with relative paths (`./image.png`).
+- Fill required frontmatter: `title`, `abstract` (essay, talk) or `excerpt` (note), `publishedAt` (today's `YYYY-MM-DD` unless specified), `topics` (one or more of `CS`, `AI`, `Math`), and freeform `tags`. Set `draft: false` unless the user asks for a draft.
+- Save any images provided by the user into a co-located directory (`src/content/<essays|notes|talks>/<slug>/`) and reference them with relative paths (`./image.png`).
 
 **Done when:** the `.mdx` file and any co-located images exist on disk with valid frontmatter matching `src/lib/content-schema.ts`.
 
@@ -40,16 +41,16 @@ Run:
 npm run build && npx tsc --noEmit
 ```
 
-**Done when:** both commands exit `0` and `dist/<essays|notes>/<slug>/index.html` is generated (skip the `dist/` check only if `draft: true`).
+**Done when:** both commands exit `0` and `dist/<essays|notes|talks>/<slug>/index.html` is generated (skip the `dist/` check only if `draft: true`).
 
 ## 5. Commit and publish
 
 Commit the new post and any co-located assets directly on `main` and push without waiting for confirmation (unless the user explicitly asked to preview first or set `draft: true`):
 
 ```bash
-git add src/content/<essays|notes>/<slug>* && git commit -m "content: add <slug>" && git push origin main
+git add src/content/<essays|notes|talks>/<slug>* && git commit -m "content: add <slug>" && git push origin main
 ```
 
 GitHub Actions (`.github/workflows/deploy-pages.yml`) builds and deploys to GitHub Pages automatically.
 
-**Done when:** `git push origin main` succeeds and the reply reports the created file path, track/topics/tags, commit SHA, and live URL (`https://lattiezhao-a11y.github.io/lattieblog/<essays|notes>/<slug>/`).
+**Done when:** `git push origin main` succeeds and the reply reports the created file path, track/topics/tags, commit SHA, and live URL (`https://lattiezhao-a11y.github.io/lattieblog/<essays|notes|talks>/<slug>/`).

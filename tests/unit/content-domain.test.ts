@@ -17,6 +17,7 @@ import {
   toRomanNumeral,
   type EssayEntry,
   type NoteEntry,
+  type TalkEntry,
 } from '../../src/lib/content-domain';
 
 function makeEssay(
@@ -63,7 +64,44 @@ function makeNote(
   };
 }
 
+function makeTalk(id: string, overrides: Partial<TalkEntry['data']> = {}): TalkEntry {
+  return {
+    id,
+    body: 'Outline.',
+    data: {
+      title: `Talk ${id}`,
+      abstract: `Abstract for ${id}`,
+      publishedAt: new Date(Date.UTC(2026, 11, 10)),
+      slides: `/talks/${id}.html`,
+      topics: ['AI'],
+      tags: [],
+      comments: true,
+      draft: false,
+      ...overrides,
+    },
+  };
+}
+
 describe('content domain helpers', () => {
+  it('aggregates talk tags alongside essays and notes, excluding draft talks', () => {
+    const e1 = makeEssay('e1', { tags: ['svm'] });
+    const n1 = makeNote('n1', { tags: ['kkt'] });
+    const t1 = makeTalk('t1', { tags: ['SVM', 'proseminar'] });
+    const tDraft = makeTalk('t-draft', { tags: ['svm', 'draft-only'], draft: true });
+
+    const summaries = aggregateTags([e1], [n1], [t1, tDraft]);
+    const svm = summaries.find((s) => s.slug === 'svm');
+    expect(svm?.totalCount).toBe(2);
+    expect(svm?.essays.map((e) => e.id)).toEqual(['e1']);
+    expect(svm?.talks.map((t) => t.id)).toEqual(['t1']);
+    expect(summaries.find((s) => s.slug === 'proseminar')?.talks.map((t) => t.id)).toEqual(['t1']);
+    expect(summaries.some((s) => s.slug === 'draft-only')).toBe(false);
+    expect(getEntriesByTag('proseminar', [e1], [n1], [t1])?.totalCount).toBe(1);
+
+    // Two-track callers still work and get an empty talks bucket.
+    expect(aggregateTags([e1], [n1]).every((s) => s.talks.length === 0)).toBe(true);
+  });
+
   it('normalizes entry ids into clean route slugs', () => {
     expect(normalizeEntrySlug('geometry-of-attention')).toBe('geometry-of-attention');
     expect(normalizeEntrySlug('/geometry-of-attention/')).toBe('geometry-of-attention');

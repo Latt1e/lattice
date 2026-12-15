@@ -4,6 +4,7 @@
 
 - **深度长文（Essays）**：放到 `src/content/essays/<slug>.mdx`（或 `.md`），访问路径 `/essays/<slug>/`。
 - **轻量工作笔记（Notes）**：放到 `src/content/notes/<slug>.mdx`（或 `.md`），访问路径 `/notes/<slug>/`。
+- **报告与幻灯片（Talks）**：放到 `src/content/talks/<slug>.mdx`，访问路径 `/talks/<slug>/`。幻灯片本体是静态 HTML，放在 `public/talks/<deck>.html`；页面会根据 `slides` 自动嵌入幻灯片并生成"全屏打开"链接，正文只写大纲即可。
 - **配图存放**：可在同目录下新建同名子文件夹（例如 `src/content/essays/my-essay/diagram.png`），在文章里直接用相对路径 `./diagram.png` 引用。构建时会自动压缩为 WebP，点击图片自动全屏 Lightbox 放大。
 
 ---
@@ -38,6 +39,23 @@ status: "seed"             # seed（萌芽） | budding（生长中） | evergre
 # readingTime: 80           # 可选：手动指定阅读分钟数（正文不含主要内容时用，如嵌入的幻灯片）
 topics: ["CS"]
 tags: ["embedded", "c"]
+comments: true
+draft: false
+---
+```
+
+### Talk Frontmatter
+```yaml
+---
+title: "Two-Class SVM (Proseminar Topic 6)"
+abstract: "One or two sentences on what the talk covers."
+publishedAt: 2026-12-10    # 报告日期
+# updatedAt: 2026-12-12    # 可选
+venue: "Proseminar"        # 可选：场合
+slides: "/talks/svm.html"  # 必填：站点根相对路径，对应 public/talks/svm.html
+duration: 80               # 可选：报告时长（分钟），显示为 "80 min talk"
+topics: ["Math", "AI"]
+tags: ["svm", "optimization"]
 comments: true
 draft: false
 ---

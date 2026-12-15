@@ -1,8 +1,14 @@
 ---
 import EssaySummary from '../../components/EssaySummary.astro';
 import MaturityBadge from '../../components/MaturityBadge.astro';
+import TalkSummary from '../../components/TalkSummary.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedTags, type PublishedEssay, type PublishedNote } from '../../lib/collections';
+import {
+  getPublishedTags,
+  type PublishedEssay,
+  type PublishedNote,
+  type PublishedTalk,
+} from '../../lib/collections';
 import { formatIsoDate, type TagSummary } from '../../lib/content-domain';
 import { withBase } from '../../site.config';
 
@@ -15,7 +21,7 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  tagSummary: TagSummary<PublishedEssay, PublishedNote>;
+  tagSummary: TagSummary<PublishedEssay, PublishedNote, PublishedTalk>;
 }
 
 const { tagSummary } = Astro.props;
@@ -23,14 +29,14 @@ const { tagSummary } = Astro.props;
 
 <BaseLayout
   title={`#${tagSummary.slug}`}
-  description={`Essays and working notes tagged #${tagSummary.slug}.`}
+  description={`Essays, working notes, and talks tagged #${tagSummary.slug}.`}
 >
   <section class="folio-column">
     <div class="folio-article-eyebrow">Tag Archive</div>
     <h1 class="folio-page-title">#{tagSummary.slug}</h1>
     <p class="folio-prose-soft">
       {tagSummary.totalCount} published {tagSummary.totalCount === 1 ? 'entry' : 'entries'} across
-      Essays and Working Notes.
+      Essays, Working Notes, and Talks.
     </p>
 
     {
@@ -74,6 +80,23 @@ const { tagSummary } = Astro.props;
                 </h3>
                 <p class="folio-essay-abs">{note.data.excerpt}</p>
               </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      tagSummary.talks.length > 0 && (
+        <section class="folio-tag-archive-section" aria-labelledby="tagged-talks-heading">
+          <div class="folio-section-head">
+            <h2 id="tagged-talks-heading" class="folio-section-label">
+              Talks
+            </h2>
+          </div>
+          <ul class="folio-archive-list">
+            {tagSummary.talks.map((talk) => (
+              <TalkSummary talk={talk} headingLevel={3} showTags={false} />
             ))}
           </ul>
         </section>

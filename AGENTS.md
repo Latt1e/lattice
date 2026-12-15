@@ -14,4 +14,4 @@ Single-context layout (`GLOSSARY.md` and `docs/adr/` at the repo root, created l
 
 ## Publishing posts
 
-When the user provides a draft or asks to format, categorize, or publish an essay or note, follow `docs/agents/publishing.md`. Keep the draft's original language (Chinese stays Chinese; English stays English), restrict edits to structural/MDX formatting and grammar/typo fixes, verify the build, and push directly to `main`.
+When the user provides a draft or asks to format, categorize, or publish an essay, note, or talk, follow `docs/agents/publishing.md`. Keep the draft's original language (Chinese stays Chinese; English stays English), restrict edits to structural/MDX formatting and grammar/typo fixes, verify the build, and push directly to `main`.

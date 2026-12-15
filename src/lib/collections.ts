@@ -12,24 +12,30 @@ import {
   type TagSummary,
 } from './content-domain';
 
-type Enriched<C extends 'essays' | 'notes'> = CollectionEntry<C> & {
+type Track = 'essays' | 'notes' | 'talks';
+
+type Enriched<C extends Track> = CollectionEntry<C> & {
   slug: string;
   readingTime: ReadingTimeResult;
 };
 
 export type PublishedEssay = Enriched<'essays'>;
 export type PublishedNote = Enriched<'notes'>;
+export type PublishedTalk = Enriched<'talks'>;
 
-function enrichEntry<C extends 'essays' | 'notes'>(entry: CollectionEntry<C>): Enriched<C> {
+function enrichEntry<C extends Track>(entry: CollectionEntry<C>): Enriched<C> {
+  // Talks are timed by their spoken duration; essays and notes by optional readingTime.
+  const data = entry.data as { duration?: number; readingTime?: number };
+  const overrideMinutes = data.duration ?? data.readingTime;
   return {
     ...entry,
     slug: normalizeEntrySlug(entry.id),
-    readingTime: calculateReadingTime(entry.body ?? '', entry.data.readingTime),
+    readingTime: calculateReadingTime(entry.body ?? '', overrideMinutes),
   };
 }
 
 /** Loads a collection with drafts excluded (single filter pass), newest-first, enriched for rendering. */
-async function getPublished<C extends 'essays' | 'notes'>(collection: C): Promise<Enriched<C>[]> {
+async function getPublished<C extends Track>(collection: C): Promise<Enriched<C>[]> {
   const entries = (await getCollection(collection)) as CollectionEntry<C>[];
   return sortByPublishedDesc(filterPublished(entries)).map(enrichEntry);
 }
@@ -42,19 +48,33 @@ export async function getPublishedNotes(): Promise<PublishedNote[]> {
   return getPublished('notes');
 }
 
+export async function getPublishedTalks(): Promise<PublishedTalk[]> {
+  return getPublished('talks');
+}
+
 export async function getPublishedSeries(): Promise<SeriesGroup<PublishedEssay>[]> {
   const essays = await getPublishedEssays();
   return groupSeries(essays);
 }
 
-export async function getPublishedTags(): Promise<TagSummary<PublishedEssay, PublishedNote>[]> {
-  const [essays, notes] = await Promise.all([getPublishedEssays(), getPublishedNotes()]);
-  return aggregateTags(essays, notes);
+type PublishedTagSummary = TagSummary<PublishedEssay, PublishedNote, PublishedTalk>;
+
+export async function getPublishedTags(): Promise<PublishedTagSummary[]> {
+  const [essays, notes, talks] = await Promise.all([
+    getPublishedEssays(),
+    getPublishedNotes(),
+    getPublishedTalks(),
+  ]);
+  return aggregateTags(essays, notes, talks);
 }
 
 export async function getPublishedEntriesByTag(
   tagOrSlug: string,
-): Promise<TagSummary<PublishedEssay, PublishedNote> | null> {
-  const [essays, notes] = await Promise.all([getPublishedEssays(), getPublishedNotes()]);
-  return getEntriesByTag(tagOrSlug, essays, notes);
+): Promise<PublishedTagSummary | null> {
+  const [essays, notes, talks] = await Promise.all([
+    getPublishedEssays(),
+    getPublishedNotes(),
+    getPublishedTalks(),
+  ]);
+  return getEntriesByTag(tagOrSlug, essays, notes, talks);
 }

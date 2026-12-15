@@ -1,0 +1,39 @@
+---
+import TagList from './TagList.astro';
+import type { PublishedTalk } from '../lib/collections';
+import { formatIsoDate } from '../lib/content-domain';
+import { withBase } from '../site.config';
+
+interface Props {
+  talk: PublishedTalk;
+  headingLevel?: 2 | 3;
+  /** Adds archive filter hooks (`data-filter-item`, `data-topics`, optional bucket). */
+  filterBucket?: string | false;
+  showTags?: boolean;
+}
+
+const { talk, headingLevel = 2, filterBucket, showTags = true } = Astro.props;
+const Heading = `h${headingLevel}` as 'h2' | 'h3';
+const filterAttrs =
+  filterBucket === undefined || filterBucket === false
+    ? {}
+    : {
+        'data-filter-item': '',
+        'data-topics': talk.data.topics.join(','),
+        ...(filterBucket ? { 'data-filter-bucket': filterBucket } : {}),
+      };
+---
+
+<li class="folio-note-row" data-talk-item {...filterAttrs}>
+  <span class="folio-meta-line">
+    <span>{formatIsoDate(talk.data.publishedAt)}</span>
+    {talk.data.venue && <span>· {talk.data.venue}</span>}
+    {talk.data.duration && <span>· {talk.data.duration} min talk</span>}
+    <span>· {talk.data.topics.join(' / ')}</span>
+  </span>
+  <Heading class="folio-essay-title">
+    <a href={withBase(`/talks/${talk.slug}/`)}>{talk.data.title}</a>
+  </Heading>
+  <p class="folio-essay-abs">{talk.data.abstract}</p>
+  {showTags && <TagList tags={talk.data.tags} />}
+</li>
