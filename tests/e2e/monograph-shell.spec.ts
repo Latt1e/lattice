@@ -24,7 +24,7 @@ test.describe('Monograph Folio shell, epigraph indent, and clean About profile',
 
     const header = page.locator('header');
     await expect(header).toBeVisible();
-    await expect(header).toContainText(SITE_CONFIG.title);
+    await expect(header.getByRole('img', { name: SITE_CONFIG.title })).toBeVisible();
     await expect(header).toContainText(SITE_CONFIG.subtitle);
 
     const mastheadStyles = await header.evaluate((el) => {

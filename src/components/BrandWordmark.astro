@@ -1,0 +1,67 @@
+---
+/**
+ * Site wordmark. The first "c" of the title is drawn as a path through lattice
+ * points (the "Lattie → Lattice" pun); titles without a "c" render as plain text.
+ */
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+const cIndex = title.search(/c/i);
+const before = cIndex === -1 ? title : title.slice(0, cIndex);
+const after = cIndex === -1 ? '' : title.slice(cIndex + 1);
+
+// 4×5 lattice; the C visits these points in order.
+const COLS = [0, 1, 2, 3];
+const ROWS = [0, 1, 2, 3, 4];
+const C_PATH: [number, number][] = [
+  [3, 1], [2, 0], [1, 0], [0, 1], [0, 2], [0, 3], [1, 4], [2, 4], [3, 3],
+];
+const onPath = (x: number, y: number) => C_PATH.some(([px, py]) => px === x && py === y);
+const at = (n: number) => 1 + n * 2.5;
+---
+
+{
+  cIndex === -1 ? (
+    title
+  ) : (
+    <span class="brand-wordmark" role="img" aria-label={title}>
+      <span aria-hidden="true">{before}</span>
+      <svg class="brand-lattice-c" viewBox="0 0 9.5 12" aria-hidden="true">
+        <polyline points={C_PATH.map(([x, y]) => `${at(x)},${at(y)}`).join(' ')} />
+        {ROWS.flatMap((y) =>
+          COLS.map((x) => (
+            <circle cx={at(x)} cy={at(y)} r={onPath(x, y) ? 0.8 : 0.38} class={onPath(x, y) ? 'on' : 'off'} />
+          )),
+        )}
+      </svg>
+      <span aria-hidden="true">{after}</span>
+    </span>
+  )
+}
+
+<style>
+  .brand-lattice-c {
+    display: inline-block;
+    height: 0.82em;
+    width: 0.65em;
+    /* Matches .folio-brand letter-spacing so the glyph sits in the rhythm of the caps. */
+    margin-right: 0.22em;
+    vertical-align: -0.06em;
+    overflow: visible;
+  }
+  .brand-lattice-c .off {
+    fill: var(--ink-muted);
+    opacity: 0.3;
+  }
+  .brand-lattice-c .on {
+    fill: var(--crimson);
+  }
+  .brand-lattice-c polyline {
+    fill: none;
+    stroke: var(--crimson);
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+  }
+</style>

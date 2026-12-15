@@ -72,7 +72,7 @@ export interface SiteConfigValidationResult {
 }
 
 export const SITE_CONFIG: SiteConfig = {
-  title: 'Lattie',
+  title: 'Lattice',
   subtitle: 'Essays & working notes on computer science, artificial intelligence, and mathematics',
   description: 'Personal academic publication on computer science, artificial intelligence, and mathematics.',
   url: 'https://lattiezhao-a11y.github.io',
