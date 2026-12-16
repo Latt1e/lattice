@@ -30,7 +30,7 @@ SOCIAL_EMAIL='lattie@example.org'
       EPIGRAPH_HIGHLIGHT: 'embedded systems and learning theory',
       SOCIAL_EMAIL: 'lattie@kit.example.edu',
       SOCIAL_X: 'none',
-      SOCIAL_HOMEPAGE: 'https://latt1e.github.io/lattiezhao-a11y.github.io/',
+      SOCIAL_HOMEPAGE: 'https://latt1e.github.io/',
       GISCUS_CATEGORY: 'General',
       GISCUS_CATEGORY_ID: 'DIC_kwDOWNLaZgReal',
     });

@@ -125,7 +125,7 @@ export const SITE_CONFIG: SiteConfig = {
   ],
   social: {
     github: 'https://github.com/Latt1e',
-    homepage: 'https://latt1e.github.io/lattiezhao-a11y.github.io/',
+    homepage: 'https://latt1e.github.io/',
     x: 'https://x.com/lattie114?s=11',
     email: 'ufhya@student.kit.edu',
     rss: '/rss.xml',

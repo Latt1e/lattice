@@ -3,7 +3,7 @@
 Personal blog and working notebook on hardware, edge AI, computer science, and mathematics.
 
 - **Live:** [https://latt1e.github.io/lattice/](https://latt1e.github.io/lattice/)
-- **Homepage:** [https://latt1e.github.io/lattiezhao-a11y.github.io/](https://latt1e.github.io/lattiezhao-a11y.github.io/)
+- **Homepage:** [https://latt1e.github.io/](https://latt1e.github.io/)
 
 Built with Astro, MDX, KaTeX, Shiki, and Pagefind. Automatically deployed to GitHub Pages on push to `main`.
 

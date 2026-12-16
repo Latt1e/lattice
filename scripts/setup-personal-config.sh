@@ -253,8 +253,8 @@ SOCIAL_X="${SOCIAL_X:-none}"
 write_env SOCIAL_X "$SOCIAL_X"
 
 step "3) Frutiger Aero 主页链接（显示为 About 页中的 Aero Garden ↗；输入 none 可隐藏）："
-ask SOCIAL_HOMEPAGE "Aero Garden 主页 [默认 https://latt1e.github.io/lattiezhao-a11y.github.io/]:"
-SOCIAL_HOMEPAGE="${SOCIAL_HOMEPAGE:-https://latt1e.github.io/lattiezhao-a11y.github.io/}"
+ask SOCIAL_HOMEPAGE "Aero Garden 主页 [默认 https://latt1e.github.io/]:"
+SOCIAL_HOMEPAGE="${SOCIAL_HOMEPAGE:-https://latt1e.github.io/}"
 write_env SOCIAL_HOMEPAGE "$SOCIAL_HOMEPAGE"
 
 # ── Stage 3: 首页引言（Epigraph）微调（可选） ────────────────────────────
