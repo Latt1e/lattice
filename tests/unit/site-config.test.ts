@@ -115,44 +115,44 @@ describe('deployment base path (SITE_BASE)', () => {
   });
 
   it('prefixes route paths under a project-site base without double slashes', () => {
-    expect(withBase('/essays/foo/', '/lattieblog/')).toBe('/lattieblog/essays/foo/');
-    expect(withBase('/', '/lattieblog/')).toBe('/lattieblog/');
-    expect(withBase('/pagefind/pagefind.js', '/lattieblog')).toBe('/lattieblog/pagefind/pagefind.js');
+    expect(withBase('/essays/foo/', '/lattice/')).toBe('/lattice/essays/foo/');
+    expect(withBase('/', '/lattice/')).toBe('/lattice/');
+    expect(withBase('/pagefind/pagefind.js', '/lattice')).toBe('/lattice/pagefind/pagefind.js');
   });
 
   it('is idempotent for paths that already carry the base', () => {
-    expect(withBase('/lattieblog/essays/foo/', '/lattieblog/')).toBe('/lattieblog/essays/foo/');
-    expect(withBase('/lattieblog', '/lattieblog/')).toBe('/lattieblog');
-    expect(withBase(withBase('/tags/', '/lattieblog/'), '/lattieblog/')).toBe('/lattieblog/tags/');
+    expect(withBase('/lattice/essays/foo/', '/lattice/')).toBe('/lattice/essays/foo/');
+    expect(withBase('/lattice', '/lattice/')).toBe('/lattice');
+    expect(withBase(withBase('/tags/', '/lattice/'), '/lattice/')).toBe('/lattice/tags/');
     // A sibling path sharing the prefix text is still prefixed.
-    expect(withBase('/lattieblog-old/', '/lattieblog/')).toBe('/lattieblog/lattieblog-old/');
+    expect(withBase('/lattice-old/', '/lattice/')).toBe('/lattice/lattice-old/');
   });
 
   it('never prefixes external or fragment URLs', () => {
     for (const url of ['https://github.com/x', 'http://a.b/', 'mailto:hi@x.y', '//cdn.example/x.js', '#top']) {
-      expect(withBase(url, '/lattieblog/')).toBe(url);
+      expect(withBase(url, '/lattice/')).toBe(url);
     }
   });
 
   it('strips the base back to a route path', () => {
-    expect(stripBase('/lattieblog/essays/', '/lattieblog/')).toBe('/essays/');
-    expect(stripBase('/lattieblog/', '/lattieblog/')).toBe('/');
-    expect(stripBase('/lattieblog', '/lattieblog/')).toBe('/');
+    expect(stripBase('/lattice/essays/', '/lattice/')).toBe('/essays/');
+    expect(stripBase('/lattice/', '/lattice/')).toBe('/');
+    expect(stripBase('/lattice', '/lattice/')).toBe('/');
     expect(stripBase('/essays/', '/')).toBe('/essays/');
   });
 
   it('builds canonical URLs under both bases from route or already-based paths', () => {
     const site = 'https://lattie.example.com/';
     expect(buildCanonicalUrl('/essays/foo/', site, '/')).toBe('https://lattie.example.com/essays/foo/');
-    expect(buildCanonicalUrl('/essays/foo/', site, '/lattieblog/')).toBe(
-      'https://lattie.example.com/lattieblog/essays/foo/',
+    expect(buildCanonicalUrl('/essays/foo/', site, '/lattice/')).toBe(
+      'https://lattie.example.com/lattice/essays/foo/',
     );
-    // Astro.url.pathname already includes the base — must not become /lattieblog/lattieblog/.
-    expect(buildCanonicalUrl('/lattieblog/essays/foo/', site, '/lattieblog/')).toBe(
-      'https://lattie.example.com/lattieblog/essays/foo/',
+    // Astro.url.pathname already includes the base — must not become /lattice/lattice/.
+    expect(buildCanonicalUrl('/lattice/essays/foo/', site, '/lattice/')).toBe(
+      'https://lattie.example.com/lattice/essays/foo/',
     );
-    expect(buildCanonicalUrl('/og/default.png', site, '/lattieblog/')).toBe(
-      'https://lattie.example.com/lattieblog/og/default.png',
+    expect(buildCanonicalUrl('/og/default.png', site, '/lattice/')).toBe(
+      'https://lattie.example.com/lattice/og/default.png',
     );
   });
 });

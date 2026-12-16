@@ -1,4 +1,4 @@
-# LattieBlog 写作与排版速查（Writing Guide）
+# Lattice 写作与排版速查（Writing Guide）
 
 ## 1. 新建文章与笔记的位置
 

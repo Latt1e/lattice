@@ -16,7 +16,7 @@ const withDeployBase = (path: string) => `${base.replace(/\/+$/, '')}${path}`;
 
 export default defineConfig({
   site: SITE_CONFIG.url,
-  // GitHub Pages project sites deploy under a subpath, e.g. SITE_BASE=/lattieblog/.
+  // GitHub Pages project sites deploy under a subpath, e.g. SITE_BASE=/lattice/.
   base,
   output: 'static',
   redirects: {

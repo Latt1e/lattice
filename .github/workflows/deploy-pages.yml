@@ -1,4 +1,4 @@
-name: Deploy LattieBlog to GitHub Pages
+name: Deploy Lattice to GitHub Pages
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
 
       - name: Build static site (Astro + Pagefind)
         env:
-          SITE_BASE: ${{ vars.SITE_BASE || '/lattieblog/' }}
+          SITE_BASE: ${{ vars.SITE_BASE || '/lattice/' }}
         run: npm run build
 
       - name: Upload GitHub Pages artifact

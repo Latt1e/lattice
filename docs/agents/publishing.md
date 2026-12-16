@@ -53,4 +53,4 @@ git add src/content/<essays|notes|talks>/<slug>* && git commit -m "content: add 
 
 GitHub Actions (`.github/workflows/deploy-pages.yml`) builds and deploys to GitHub Pages automatically.
 
-**Done when:** `git push origin main` succeeds and the reply reports the created file path, track/topics/tags, commit SHA, and live URL (`https://lattiezhao-a11y.github.io/lattieblog/<essays|notes|talks>/<slug>/`).
+**Done when:** `git push origin main` succeeds and the reply reports the created file path, track/topics/tags, commit SHA, and live URL (`https://latt1e.github.io/lattice/<essays|notes|talks>/<slug>/`).

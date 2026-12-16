@@ -8,14 +8,14 @@ describe('apply-personal-config helpers', () => {
     const parsed = parseDotEnv(`
 # comment
 SITE_TITLE='Lattie'\\''s Lab'
-SITE_URL='https://lattiezhao-a11y.github.io'
+SITE_URL='https://latt1e.github.io'
 SOCIAL_X=''
 SOCIAL_EMAIL='lattie@example.org'
 `);
 
     expect(parsed).toEqual({
       SITE_TITLE: "Lattie's Lab",
-      SITE_URL: 'https://lattiezhao-a11y.github.io',
+      SITE_URL: 'https://latt1e.github.io',
       SOCIAL_X: '',
       SOCIAL_EMAIL: 'lattie@example.org',
     });
@@ -26,18 +26,18 @@ SOCIAL_EMAIL='lattie@example.org'
     const updated = applyPersonalConfigSource(source, {
       SITE_TITLE: "Lattie's Archive",
       SITE_SUBTITLE: 'Systems, TinyML, and Convex Duality',
-      SITE_URL: 'https://lattiezhao-a11y.github.io',
+      SITE_URL: 'https://latt1e.github.io',
       EPIGRAPH_HIGHLIGHT: 'embedded systems and learning theory',
       SOCIAL_EMAIL: 'lattie@kit.example.edu',
       SOCIAL_X: 'none',
-      SOCIAL_HOMEPAGE: 'https://lattiezhao-a11y.github.io/',
+      SOCIAL_HOMEPAGE: 'https://latt1e.github.io/lattiezhao-a11y.github.io/',
       GISCUS_CATEGORY: 'General',
       GISCUS_CATEGORY_ID: 'DIC_kwDOWNLaZgReal',
     });
 
     expect(updated).toContain("title: 'Lattie\\'s Archive'");
     expect(updated).toContain("subtitle: 'Systems, TinyML, and Convex Duality'");
-    expect(updated).toContain("url: 'https://lattiezhao-a11y.github.io'");
+    expect(updated).toContain("url: 'https://latt1e.github.io'");
     expect(updated).toContain("highlight: 'embedded systems and learning theory'");
     expect(updated).toContain("email: 'lattie@kit.example.edu'");
     expect(updated).toContain("x: ''");

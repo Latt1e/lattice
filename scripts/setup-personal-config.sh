@@ -203,7 +203,7 @@ run_wizard() {
 [[ "$ENV_FILE" == ".env" ]] && ENV_FILE=".env.personal"
 TOTAL_STAGES=5
 
-banner "LattieBlog 个人配置向导（中文版）"
+banner "Lattice 个人配置向导（中文版）"
 
 # ── Stage 1: 站点标题、域名与部署子路径 ──────────────────────────────────
 stage "站点标题、域名与部署子路径"
@@ -211,20 +211,20 @@ say "已从你的 Frutiger Aero 主页自动迁入 About Me（Lattie Zhao · KIT
 say "现在配置站点基础信息；每一项都可以直接按回车采用推荐默认值。"
 say ""
 step "1) 站点标题（显示在报头、OpenGraph 分享卡片与 Ex Libris 藏书票上）："
-ask SITE_TITLE "站点标题 [默认 Lattie]:"
-SITE_TITLE="${SITE_TITLE:-Lattie}"
+ask SITE_TITLE "站点标题 [默认 Lattice]:"
+SITE_TITLE="${SITE_TITLE:-Lattice}"
 
 step "2) 站点英文副标题（显示在报头下方）："
 ask SITE_SUBTITLE "副标题 [回车保留默认学术副标题]:"
 SITE_SUBTITLE="${SITE_SUBTITLE:-Essays & working notes on computer science, artificial intelligence, and mathematics}"
 
-step "3) 站点根域名：若部署到 GitHub Pages 默认填 https://lattiezhao-a11y.github.io；若绑自定义域名填 https://你的域名"
-ask SITE_URL "SITE_URL [默认 https://lattiezhao-a11y.github.io]:"
-SITE_URL="${SITE_URL:-https://lattiezhao-a11y.github.io}"
+step "3) 站点根域名：若部署到 GitHub Pages 默认填 https://latt1e.github.io；若绑自定义域名填 https://你的域名"
+ask SITE_URL "SITE_URL [默认 https://latt1e.github.io]:"
+SITE_URL="${SITE_URL:-https://latt1e.github.io}"
 
-step "4) 部署子路径：GitHub Pages 项目页填 /lattieblog/；独立域名 / Cloudflare Pages / Vercel 填 /"
-ask SITE_BASE "SITE_BASE [默认 /lattieblog/]:"
-SITE_BASE="${SITE_BASE:-/lattieblog/}"
+step "4) 部署子路径：GitHub Pages 项目页填 /lattice/；独立域名 / Cloudflare Pages / Vercel 填 /"
+ask SITE_BASE "SITE_BASE [默认 /lattice/]:"
+SITE_BASE="${SITE_BASE:-/lattice/}"
 
 write_env SITE_TITLE "$SITE_TITLE"
 write_env SITE_SUBTITLE "$SITE_SUBTITLE"
@@ -237,7 +237,7 @@ fi
 
 # ── Stage 2: 个人联系方式与社交链接 ───────────────────────────────────────
 stage "个人联系方式与社交链接"
-say "GitHub（https://github.com/lattiezhao-a11y）已自动填入。"
+say "GitHub（https://github.com/Latt1e）已自动填入。"
 say ""
 step "1) 公开联系邮箱（显示在 About 页面底部与 mailto 链接）："
 ask SOCIAL_EMAIL "联系邮箱（例如 name@example.com）:"
@@ -253,8 +253,8 @@ SOCIAL_X="${SOCIAL_X:-none}"
 write_env SOCIAL_X "$SOCIAL_X"
 
 step "3) Frutiger Aero 主页链接（显示为 About 页中的 Aero Garden ↗；输入 none 可隐藏）："
-ask SOCIAL_HOMEPAGE "Aero Garden 主页 [默认 https://lattiezhao-a11y.github.io/]:"
-SOCIAL_HOMEPAGE="${SOCIAL_HOMEPAGE:-https://lattiezhao-a11y.github.io/}"
+ask SOCIAL_HOMEPAGE "Aero Garden 主页 [默认 https://latt1e.github.io/lattiezhao-a11y.github.io/]:"
+SOCIAL_HOMEPAGE="${SOCIAL_HOMEPAGE:-https://latt1e.github.io/lattiezhao-a11y.github.io/}"
 write_env SOCIAL_HOMEPAGE "$SOCIAL_HOMEPAGE"
 
 # ── Stage 3: 首页引言（Epigraph）微调（可选） ────────────────────────────
@@ -279,25 +279,25 @@ fi
 
 # ── Stage 4: 开启 GitHub Discussions 与 Giscus 评论区（可选） ─────────────
 stage "开启 GitHub Discussions 与 Giscus 评论区（可选）"
-say "仓库 lattiezhao-a11y/lattieblog 与 repoId (R_kgDOWNLaZg) 已自动填好。"
+say "仓库 Latt1e/lattice 与 repoId (R_kgDOWNLaZg) 已自动填好。"
 say "若暂不启用，可直接选 N 跳过——生产构建会自动隐藏评论区，不会在页面上露出配置提示。"
 say ""
 if confirm "现在要在浏览器中开启 Discussions 并获取 Giscus 分类 ID 吗？"; then
   step "第 1 步：在即将打开的仓库 Settings 页面找到 Features，勾选 Discussions。"
-  open_url "https://github.com/lattiezhao-a11y/lattieblog/settings"
+  open_url "https://github.com/Latt1e/lattice/settings"
   pause "勾选 Discussions 后按回车继续..."
 
-  step "第 2 步：在打开的 Giscus App 页面点击 Configure / Install，授权 lattiezhao-a11y/lattieblog 仓库。"
+  step "第 2 步：在打开的 Giscus App 页面点击 Configure / Install，授权 Latt1e/lattice 仓库。"
   open_url "https://github.com/apps/giscus"
   pause "安装授权完成后按回车继续..."
 
-  step "第 3 步：在 giscus.app 的 Repository 栏输入 lattiezhao-a11y/lattieblog，选择分类（推荐 Announcements），复制生成代码里的 data-category-id。"
+  step "第 3 步：在 giscus.app 的 Repository 栏输入 Latt1e/lattice，选择分类（推荐 Announcements），复制生成代码里的 data-category-id。"
   open_url "https://giscus.app/"
   ask GISCUS_CATEGORY "GISCUS_CATEGORY [默认 Announcements]:"
   GISCUS_CATEGORY="${GISCUS_CATEGORY:-Announcements}"
   ask GISCUS_CATEGORY_ID "粘贴 data-category-id（例如 DIC_kwDO...）:"
 
-  write_env GISCUS_REPO "lattiezhao-a11y/lattieblog"
+  write_env GISCUS_REPO "Latt1e/lattice"
   write_env GISCUS_REPO_ID "R_kgDOWNLaZg"
   write_env GISCUS_CATEGORY "$GISCUS_CATEGORY"
   if [[ -n "${GISCUS_CATEGORY_ID// /}" ]]; then
@@ -325,7 +325,7 @@ say ""
 say "GitHub Pages 自动部署工作流（.github/workflows/deploy-pages.yml）已就绪，按你的要求暂未开启。"
 say "以后合入 main 并准备上线时，到仓库 Settings → Pages 将 Build and deployment 的 Source 改为 GitHub Actions 即可。"
 if confirm "现在需要先顺便在浏览器查看 GitHub Pages 设置页吗？（选 N 直接完成向导）"; then
-  open_url "https://github.com/lattiezhao-a11y/lattieblog/settings/pages"
+  open_url "https://github.com/Latt1e/lattice/settings/pages"
   pause "查看后按回车完成向导"
 fi
 

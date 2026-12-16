@@ -75,7 +75,7 @@ export const SITE_CONFIG: SiteConfig = {
   title: 'Lattice',
   subtitle: 'Essays & working notes on computer science, artificial intelligence, and mathematics',
   description: 'Personal academic publication on computer science, artificial intelligence, and mathematics.',
-  url: 'https://lattiezhao-a11y.github.io',
+  url: 'https://latt1e.github.io',
   locale: 'en-US',
   author: {
     name: 'Lattie Zhao',
@@ -124,15 +124,15 @@ export const SITE_CONFIG: SiteConfig = {
     { label: 'About', href: '/about/' },
   ],
   social: {
-    github: 'https://github.com/lattiezhao-a11y',
-    homepage: 'https://lattiezhao-a11y.github.io/',
+    github: 'https://github.com/Latt1e',
+    homepage: 'https://latt1e.github.io/lattiezhao-a11y.github.io/',
     x: 'https://x.com/lattie114?s=11',
     email: 'ufhya@student.kit.edu',
     rss: '/rss.xml',
     atom: '/atom.xml',
   },
   giscus: {
-    repo: 'lattiezhao-a11y/lattieblog',
+    repo: 'Latt1e/lattice',
     repoId: 'R_kgDOWNLaZg',
     category: 'Announcements',
     categoryId: 'YOUR_GISCUS_CATEGORY_ID',
@@ -217,7 +217,7 @@ function defaultBase(): string {
   return import.meta.env?.BASE_URL ?? '/';
 }
 
-/** Strips trailing slashes so `'/'` → `''` and `'/lattieblog/'` → `'/lattieblog'`. */
+/** Strips trailing slashes so `'/'` → `''` and `'/lattice/'` → `'/lattice'`. */
 function trimBasePath(base: string): string {
   const withLeading = base.startsWith('/') ? base : `/${base}`;
   return withLeading.replace(/\/+$/, '');

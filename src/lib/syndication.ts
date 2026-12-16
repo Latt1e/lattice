@@ -2,7 +2,7 @@ import { getPublishedEssays, getPublishedNotes, getPublishedTalks } from './coll
 import { buildFeedItems, type FeedItem, type FeedSite } from './feeds';
 import { SITE_CONFIG, buildCanonicalUrl } from '../site.config';
 
-/** Absolute site root including the deployment base path (e.g. `https://host/lattieblog/`). */
+/** Absolute site root including the deployment base path (e.g. `https://host/lattice/`). */
 const SITE_ROOT = buildCanonicalUrl('/');
 
 export const FEED_SITE: FeedSite = {
