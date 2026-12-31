@@ -1,0 +1,130 @@
+---
+title: "Before You Build the Whole Thing, Find Out If It’s Worth Building"
+abstract: "I wanted an AI writing partner that understood how I think. We were already figuring out how to measure the quality of its reading recommendations before I’d even worked out whether I wanted to keep swiping through cards."
+publishedAt: 2026-12-31
+topics: ["AI", "CS"]
+tags: ["writing", "product-design", "ai-assisted-development"]
+draft: false
+---
+
+Building a personal writing system made me realize how easy it is to get serious about solving a problem before we really understand what we need.
+
+What I wanted at first was simple. I hoped that, over time, as we wrote together, the AI would get to know how I think, what I value, what appeals to me aesthetically, and how I express myself. Eventually, it would become a writing partner that really knew me.
+
+To make that happen, we designed a system that let me swipe through cards. We hoped that as it collected more and more of my feedback, it would build up an increasingly accurate picture of me.
+
+As we went along, we found that a simple like or dislike told us too little. So we added keywords, sentence-by-sentence annotations, and a way for me to explain my reactions. To see whether the system was getting better at tailoring recommendations to me, we designed ways to make predictions, run controlled experiments, and try out recommendations beyond my known interests. To keep it from learning the wrong lessons, we added ways for me to approve what it learned, withdraw that approval, ask it to forget things, and review what it had learned.
+
+We had good reasons for every step we took. Every feature addressed a real problem. Yet it was only when the system was nearly complete and I started using it in earnest that I realized we might have been heading in the wrong direction all along.
+
+## 1. We settled on a solution too soon
+
+We’d been conflating three different questions.
+
+- What do I like to read?
+- How do I like to write?
+- What kind of person am I?
+
+The three are related, but the differences between them run deep.
+
+The essays someone loves to read may bear little resemblance to the ones they want to write. They can appreciate a point of view without sharing it. Even a system that can predict with great accuracy what they’ll want to read may have little sense of how they think through a complex problem.
+
+We wanted an AI that understood me. We’d put a great deal of effort into building a system that could predict what I liked to read.
+
+All the while, we kept refining our solution and rarely stopped to ask how well it served our original purpose.
+
+## 2. We overlooked a simpler option we already had
+
+Personalizing recommendations is genuinely difficult. Platforms with large numbers of users and vast amounts of content often have little direct access to what people actually think. So they infer people’s interests from what they click on, how long they linger, what they save, and other clues in their behavior.
+
+There was something unusual about our situation, though.
+
+Our system had exactly one user, and that user was happy to share their thoughts.
+
+From ten of my reading choices, the system might infer that I like mathematics. In a single in-depth conversation, it might learn why I like mathematics, which parts of it interest me, how I see the relationship between mathematics and the real world, and which common approaches to teaching mathematics I take issue with.
+
+There’s a great deal in that conversation that would be hard to piece together from behavior alone.
+
+We had a way to get that information directly. Instead, we took a much more complicated route, trying to infer it all from indirect clues.
+
+That made me realize that **a technical solution that makes sense at scale may be a poor fit for something as personal as this.** Before choosing a solution, it’s worth taking stock of what our particular circumstances make possible.
+
+## 3. Each decision can make sense and still lead us astray
+
+What troubles me most about this experience is how hard it is to point to a single step in the development process that was obviously wrong.
+
+The feedback told us too little, so we asked for more kinds of feedback. We couldn’t tell whether the system was improving, so we added ways to evaluate it. We worried it might learn the wrong lessons, so we gave ourselves ways to correct it.
+
+Each decision made sense in its own context.
+
+But when we keep having to add new mechanisms to a solution to deal with problems of its own making, it’s time to stop and ask whether the original idea still holds up.
+
+Sometimes, without quite noticing it, we go from solving the problems the user had in the first place to solving the problems that come with keeping our system running.
+
+We were already looking into how we could use data from twelve decks of cards to evaluate the recommendations. I still hadn’t figured out whether I’d want to keep swiping through cards over the long term.
+
+**We were already optimizing a solution we’d yet to validate.**
+
+## 4. AI makes software cheaper to build and easier to overengineer
+
+In traditional software development, a single feature might take days or even weeks to build. The sheer cost of building it forced us to think twice about whether we really needed it.
+
+With AI-assisted programming, it can sometimes take well under an hour to turn an idea into a working product.
+
+That’s an enormous convenience. It also weakens a constraint that the cost of development used to impose on us.
+
+What’s especially worth paying attention to is how good AI is at taking an existing idea and thinking it through. It can quickly spot potential problems, fill in missing features, design a more rigorous architecture, and suggest improvements that sound perfectly reasonable.
+
+Unless we keep revisiting our original goal, it’s easy for the two of us to get into a cycle where we reinforce each other’s thinking.
+
+I propose an idea. The AI fleshes it out. I spot new problems in the more fully developed proposal, and the AI comes up with more solutions. The system grows more and more complex, and we talk less and less about whether the original idea was worth pursuing.
+
+Writing code has gotten cheaper. Our attention is still limited, and making decisions, maintaining software, and passing up other opportunities still cost us something.
+
+As AI gets better at turning ideas into working software, knowing what’s worth doing and what we can leave undone may come to matter more than knowing how to do it.
+
+## 5. Finding out sooner whether an idea is worthwhile
+
+If I were starting this project over, I’d do things in a very different order.
+
+First, I’d ask the AI to write a piece I genuinely wanted to write. Then we’d discuss the piece, and I’d ask it to sum up what it had picked up from our conversation about how I make judgments, what I prefer, and how I think. The next time we wrote together, we’d try drawing on the observations I’d confirmed and see whether the AI understood what I wanted more accurately.
+
+We could do all of that without building a single new feature.
+
+I’d want to see that this way of working together actually helped. Then I’d watch for specific difficulties that came up again and again. Only then would I look for technical ways to address them.
+
+If the AI kept forgetting our earlier conversations, that would be the time to think about how to store and retrieve memories. If my preferences in different contexts started to conflict, we could consider how to categorize those memories and decide when each one applied. If we accumulated so much information that it became hard to manage, we could look into building a dedicated interface for it.
+
+Let the system grow more complex as real needs arise.
+
+This experience also changed how I think about the minimum viable product (MVP). I used to think of an MVP as what you got when you stripped a complete system down to its essential features.
+
+Sometimes, though, even that bare-bones system doesn’t need to be built.
+
+What we really need to test is the central assumption the whole product depends on. If we can test it by doing something by hand, having a single conversation, or even running a simple thought experiment, any of those might serve us better than building a prototype.
+
+## 6. Principles I want to follow from now on
+
+Whenever I have a new product idea, especially when I’m building something with AI, I’d like us to start by answering a few questions.
+
+1. **What result do I ultimately want?** Try describing what I need again, setting aside the particular product I have in mind.
+2. **What untested assumptions does this solution depend on?** Which one, if it turned out to be wrong, would make the whole idea pointless?
+3. **What’s the least costly way to test it with what I already have?** In particular, consider how far I could get by talking to someone directly, doing things by hand, or using existing tools.
+4. **How much of the complexity comes from real needs, and how much comes from the solution itself?**
+5. **What evidence would tell me it’s worth investing more time and effort?**
+
+I’d also like the AI to take more responsibility for exercising its own judgment. When I propose a solution, it should be able to question my assumptions, point out where the solution diverges from my goal, and take the initiative to look for a simpler way.
+
+A good AI partner should help me get things done efficiently. It should also help me recognize, while there’s still time, when something doesn’t need to be done at all.
+
+---
+
+Which brings me back to the personal writing system.
+
+Perhaps the most natural way to build up a profile of who I am is to let that understanding grow over time as we write together, talk, argue, and revise.
+
+Getting to know someone takes time and shared experience. Technology can help us record, organize, and draw on what we learn about a person. It’s hard to see how designing a whole system in advance could let us skip that process.
+
+What I’ll remember from this experience comes down to one thing.
+
+**Don’t rush to build the whole thing. First, find the shortest path to an answer. Can your idea actually solve the problem you set out to solve?**
