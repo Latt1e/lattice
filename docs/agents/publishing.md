@@ -1,12 +1,20 @@
 # Publishing Blog Posts
 
-Follow these steps whenever the user provides a draft and asks to format, categorize, or publish a post.
+Follow these steps whenever the user asks to translate, format, categorize, or publish a post. Run step 5 only for publication.
 
 ## 1. Preserve language and voice
 
-- Keep the draft's original language: Chinese drafts stay in Chinese; English drafts stay in English.
-- Restrict edits to structural formatting (headings, lists, code fences, math delimiters, MDX components) and grammar/typo fixes.
+- Keep the draft's original language unless the author requests a translation.
+- Outside translation, limit edits to structural formatting, grammar, and typos.
 - Keep the author's wording, reasoning, and claims faithful to the draft; leave unstated ideas, derivations, or examples out.
+
+### When the author requests a translation
+
+1. Identify the main claim, its supporting context, and what the author wants the reader to do. Use any interpretation the author has confirmed.
+2. Write naturally in the target language. Preserve who speaks, how certain they are, and how the argument develops.
+3. Restate the translated title, abstract, and key claims in the source language. Compare them with the draft. Check for added conclusions, missing conditions, and shifts between personal experience and general claims.
+4. Try answering each question in both languages. Revise if the translation invites a different kind of answer. For example, “哪些复杂性” asks readers to identify sources of complexity. “How much” invites an estimate.
+5. Fix clear discrepancies directly. If context leaves materially different readings open, explain the difference in the author's language and ask which meaning they intend.
 
 ## 2. Classify and scaffold
 

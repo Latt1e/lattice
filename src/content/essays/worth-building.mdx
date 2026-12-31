@@ -1,6 +1,6 @@
 ---
 title: "Before You Build the Whole Thing, Find Out If It’s Worth Building"
-abstract: "I wanted an AI writing partner that understood how I think. We were already figuring out how to measure the quality of its reading recommendations before I’d even worked out whether I wanted to keep swiping through cards."
+abstract: "I wanted an AI writing partner that understood how I think. We were already planning how to evaluate its recommendations before I knew whether I’d keep swiping through cards. What could we have tested before building anything?"
 publishedAt: 2026-12-31
 topics: ["AI", "CS"]
 tags: ["writing", "product-design", "ai-assisted-development"]
@@ -27,7 +27,7 @@ We’d been conflating three different questions.
 
 The three are related, but the differences between them run deep.
 
-The essays someone loves to read may bear little resemblance to the ones they want to write. They can appreciate a point of view without sharing it. Even a system that can predict with great accuracy what they’ll want to read may have little sense of how they think through a complex problem.
+The essays someone loves to read aren’t necessarily the ones they want to write. They can appreciate a point of view without sharing it. Even a system that can predict with great accuracy what they’ll want to read may have little sense of how they think through a complex problem.
 
 We wanted an AI that understood me. We’d put a great deal of effort into building a system that could predict what I liked to read.
 
@@ -41,7 +41,7 @@ There was something unusual about our situation, though.
 
 Our system had exactly one user, and that user was happy to share their thoughts.
 
-From ten of my reading choices, the system might infer that I like mathematics. In a single in-depth conversation, it might learn why I like mathematics, which parts of it interest me, how I see the relationship between mathematics and the real world, and which common approaches to teaching mathematics I take issue with.
+After observing my reading habits on ten occasions, the system might infer that I like mathematics. In a single in-depth conversation, it might learn why I like mathematics, which parts of it interest me, how I see the relationship between mathematics and the real world, and which common approaches to teaching mathematics I take issue with.
 
 There’s a great deal in that conversation that would be hard to piece together from behavior alone.
 
@@ -75,9 +75,9 @@ That’s an enormous convenience. It also weakens a constraint that the cost of 
 
 What’s especially worth paying attention to is how good AI is at taking an existing idea and thinking it through. It can quickly spot potential problems, fill in missing features, design a more rigorous architecture, and suggest improvements that sound perfectly reasonable.
 
-Unless we keep revisiting our original goal, it’s easy for the two of us to get into a cycle where we reinforce each other’s thinking.
+Unless we keep revisiting our original goal, it’s easy for people and AI to fall into a cycle of reinforcing each other’s thinking.
 
-I propose an idea. The AI fleshes it out. I spot new problems in the more fully developed proposal, and the AI comes up with more solutions. The system grows more and more complex, and we talk less and less about whether the original idea was worth pursuing.
+Someone proposes an idea. The AI fleshes it out. The person spots new problems in the more detailed proposal, and the AI suggests more solutions. The system grows more and more complex, and we talk less and less about whether the original idea was worth pursuing.
 
 Writing code has gotten cheaper. Our attention is still limited, and making decisions, maintaining software, and passing up other opportunities still cost us something.
 
@@ -97,7 +97,7 @@ If the AI kept forgetting our earlier conversations, that would be the time to t
 
 Let the system grow more complex as real needs arise.
 
-This experience also changed how I think about the minimum viable product (MVP). I used to think of an MVP as what you got when you stripped a complete system down to its essential features.
+This experience also changed how I think about the minimum viable product (MVP). In the past, I might have described an MVP as what you get when you strip a complete system down to its essential features.
 
 Sometimes, though, even that bare-bones system doesn’t need to be built.
 
@@ -110,7 +110,7 @@ Whenever I have a new product idea, especially when I’m building something wit
 1. **What result do I ultimately want?** Try describing what I need again, setting aside the particular product I have in mind.
 2. **What untested assumptions does this solution depend on?** Which one, if it turned out to be wrong, would make the whole idea pointless?
 3. **What’s the least costly way to test it with what I already have?** In particular, consider how far I could get by talking to someone directly, doing things by hand, or using existing tools.
-4. **How much of the complexity comes from real needs, and how much comes from the solution itself?**
+4. **Which complexities arise from genuine needs, and which arise from the solution itself?**
 5. **What evidence would tell me it’s worth investing more time and effort?**
 
 I’d also like the AI to take more responsibility for exercising its own judgment. When I propose a solution, it should be able to question my assumptions, point out where the solution diverges from my goal, and take the initiative to look for a simpler way.
@@ -127,4 +127,4 @@ Getting to know someone takes time and shared experience. Technology can help us
 
 What I’ll remember from this experience comes down to one thing.
 
-**Don’t rush to build the whole thing. First, find the shortest path to an answer. Can your idea actually solve the problem you set out to solve?**
+**Don’t rush to build the whole thing. First, take the shortest route to finding out whether your idea can actually solve the problem you set out to solve.**
